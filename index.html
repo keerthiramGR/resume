@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keerthiram G R | Web Developer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0686f6;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent-1: #00f0ff;
+            --accent-2: #7000ff;
+            --accent-3: #ff00c8;
+            --gradient: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: transparent;
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Particles Background */
+        #particles-js {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: linear-gradient(-45deg, #050505, #0a1128, #16183e, #0c0919);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+        }
+
+        /* Glassmorphism Classes */
+        .glass {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-1);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            text-align: center;
+            letter-spacing: -1px;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .section-title span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-1);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @keyframes textGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .hero-title {
+            font-size: 5.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            background: linear-gradient(120deg, #00f0ff, #ffffff, #00f0ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGradient 3s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(0, 240, 255, 0.6));
+        }
+
+        .typewriter-container {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--accent-3);
+            text-shadow: 0 0 20px rgba(255, 0, 200, 0.4);
+            margin-bottom: 30px;
+            min-height: 2.6rem;
+        }
+
+        .hero-contact {
+            margin-bottom: 40px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .hero-contact p {
+            margin-bottom: 8px;
+        }
+
+        .hero-contact i {
+            width: 25px;
+            color: var(--accent-2);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            z-index: -1;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(112, 0, 255, 0.2);
+            border-color: transparent;
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .about-highlight-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .highlight-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .highlight-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-1);
+            box-shadow: 0 5px 15px rgba(0, 240, 255, 0.15);
+        }
+
+        .highlight-item i {
+            font-size: 2rem;
+            color: var(--accent-1);
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 5px;
+        }
+
+        .highlight-item h4 {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .highlight-item p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+
+        /* Education */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.1);
+            border-color: rgba(0, 240, 255, 0.3);
+        }
+
+        .timeline-date {
+            color: var(--accent-1);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            background: linear-gradient(45deg, #ffffff, var(--accent-1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .timeline-content h4 {
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            padding: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--text-primary), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-item {
+            margin-bottom: 20px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .skill-bar-bg {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 4px;
+            transform-origin: left;
+            transform: scaleX(0);
+            transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            padding: 30px;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(112, 0, 255, 0.15);
+            border-color: rgba(112, 0, 255, 0.4);
+        }
+
+        .project-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .project-desc ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .project-desc li {
+            margin-bottom: 5px;
+        }
+
+        /* Achievements & Strengths */
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .info-card {
+            padding: 30px;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+
+        .info-list li::before {
+            content: '\f058';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--accent-3);
+        }
+
+        .counters {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .counter-item {
+            text-align: center;
+        }
+
+        .counter-num {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .counter-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--card-border);
+            margin-top: 50px;
+            color: var(--text-secondary);
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .typewriter-container {
+                font-size: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+                /* In a real app, add a hamburger menu */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Particles Div -->
+    <div id="particles-js"></div>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo"></div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#more">Achievements</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-subtitle reveal">Hello, I am</div>
+        <h1 class="hero-title reveal" style="transition-delay: 0.1s">Keerthiram G R</h1>
+        <div class="typewriter-container reveal" style="transition-delay: 0.2s">
+            <span id="typewriter"></span><span class="cursor">|</span>
+        </div>
+
+        <div class="hero-contact reveal" style="transition-delay: 0.3s">
+            <p><i class="fas fa-map-marker-alt"></i> Erode, Tamil Nadu</p>
+            <p><i class="fas fa-phone"></i> 9750066500</p>
+            <p><i class="fas fa-envelope"></i> grkeerthiram@gmail.com</p>
+        </div>
+
+        <div class="social-links reveal" style="transition-delay: 0.4s">
+            <a href="https://www.linkedin.com/in/keerthiramgr/" target="_blank" class="btn glass">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="https://github.com/keerthiramGR" target="_blank" class="btn glass">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+            <a href="https://vercel.com/keerthiram-g-r-s-projects" target="_blank" class="btn glass">
+                <i class="fas fa-globe"></i> Vercel Portfolio
+            </a>
+            <a href="https://app.netlify.com/teams/grkeerthiram/projects" target="_blank" class="btn glass">
+                <i class="fas fa-project-diagram"></i> Netlify Projects
+            </a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title reveal"><span>About</span> Me</h2>
+        <div class="about-content glass reveal">
+            <div class="about-text">
+                <p style="text-align: center; font-size: 1.15rem; margin-bottom: 40px;">
+                    Driven Computer Science Engineering student constantly pushing the boundaries of technology.
+                </p>
+                <div class="about-highlight-box">
+                    <div class="highlight-item">
+                        <i class="fas fa-laptop-code"></i>
+                        <div>
+                            <h4>Full Stack Developer</h4>
+                            <p>Passionate about building scalable and visually stunning web applications from front to back.</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-item">
+                        <i class="fas fa-brain"></i>
+                        <div>
+                            <h4>Innovator & Problem Solver</h4>
+                            <p>Motivated CS student seeking to deliver robust and innovative IT industry solutions.</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <div>
+                            <h4>Mobile App Development</h4>
+                            <p>Currently expanding my technical skills into the robust mobile developer ecosystem.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title reveal"><span>Education</span></h2>
+        <div class="timeline reveal">
+            <div class="timeline-item glass">
+                <span class="timeline-date">2025 – Present (First Year)</span>
+                <div class="timeline-content">
+                    <h3>Kongu Engineering College, Erode</h3>
+                    <h4>Bachelor of Engineering (B.E.) – Computer Science Engineering</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title reveal">Technical <span>Skills</span></h2>
+        <div class="skills-container">
+            <div class="skill-category glass reveal">
+                <h3>Programming</h3>
+                <ul class="skill-list">
+                    <li class="skill-item">
+                        <div class="skill-name"><span>C</span><span>85%</span></div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="85%"></div>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name"><span>JavaScript</span><span>90%</span></div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="90%"></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="skill-category glass reveal" style="transition-delay: 0.1s">
+                <h3>Web Technologies</h3>
+                <ul class="skill-list">
+                    <li class="skill-item">
+                        <div class="skill-name"><span>HTML</span><span>95%</span></div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="95%"></div>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name"><span>CSS</span><span>90%</span></div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="90%"></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="skill-category glass reveal" style="transition-delay: 0.2s">
+                <h3>Tools & Platforms</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag"><i class="fab fa-github"></i> GitHub</span>
+                    <span class="skill-tag"><i class="fas fa-cloud"></i> Vercel</span>
+                    <span class="skill-tag"><i class="fas fa-server"></i> Netlify</span>
+                </div>
+                <h3 style="margin-top: 30px;">Core Strength</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag" style="border-color: var(--accent-1); color: var(--accent-1)">Web
+                        Development</span>
+                </div>
+                <h3 style="margin-top: 30px;">Currently Learning</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag" style="border-color: var(--accent-3); color: var(--accent-3)">Mobile App
+                        Development</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title reveal">Featured <span>Projects</span></h2>
+        <div class="projects-grid">
+            <div class="project-card glass reveal">
+                <h3 class="project-title">1. Giriram Cycle Mart</h3>
+                <div class="project-desc">
+                    <p>E-commerce Website</p>
+                    <ul>
+                        <li>Developed a responsive e-commerce website for a cycle shop with modern UI/UX.</li>
+                        <li>Implemented product browsing and structured layout for better user experience.</li>
+                        <li>Deployed the project using Vercel and Netlify.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card glass reveal" style="transition-delay: 0.1s">
+                <h3 class="project-title">2. Student Management System</h3>
+                <div class="project-desc">
+                    <ul>
+                        <li>Built a system to manage student records and information.</li>
+                        <li>Applied programming logic and structured data handling.</li>
+                        <li>Demonstrated understanding of application workflow.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card glass reveal" style="transition-delay: 0.2s">
+                <h3 class="project-title">3. Civic Connect</h3>
+                <div class="project-desc">
+                    <ul>
+                        <li>Developed a platform to connect citizens with local services and issues.</li>
+                        <li>Focused on usability and solving real-world civic problems.</li>
+                        <li>Designed a simple and intuitive interface.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card glass reveal">
+                <h3 class="project-title">4. Skill-Bridge-AI</h3>
+                <div class="project-desc">
+                    <ul>
+                        <li>Developed a concept platform aimed at bridging the gap between student skills and industry
+                            needs.</li>
+                        <li>Focused on recommending skill development paths.</li>
+                        <li>Designed a scalable structure for future AI integration.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card glass reveal" style="transition-delay: 0.1s">
+                <h3 class="project-title">5. College Event Website</h3>
+                <div class="project-desc">
+                    <ul>
+                        <li>Built a responsive website for managing and promoting college events.</li>
+                        <li>Designed pages for event details, schedules, and announcements.</li>
+                        <li>Implemented a clean UI for easy navigation.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="more">
+        <div class="two-col">
+            <div class="info-card glass reveal">
+                <h2 class="section-title" style="margin-bottom: 30px; font-size: 2rem;"><span>Strengths</span></h2>
+                <ul class="info-list">
+                    <li>Strong foundation in Web Development</li>
+                    <li>Quick learner and adaptable to new technologies</li>
+                    <li>Strong problem-solving ability</li>
+                    <li>Ability to work independently and in teams</li>
+                    <li>Passion for continuous learning in software development</li>
+                </ul>
+            </div>
+
+            <div class="info-card glass reveal" style="transition-delay: 0.1s">
+                <h2 class="section-title" style="margin-bottom: 30px; font-size: 2rem;"><span>Additional</span> Info
+                </h2>
+                <ul class="info-list">
+                    <li>Actively building and deploying projects using modern web technologies.</li>
+                    <li>Interested in Full Stack Development and scalable web applications.</li>
+                    <li>Currently exploring Mobile App Development.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-card glass reveal" style="margin-top: 40px;">
+            <h2 class="section-title" style="margin-bottom: 30px; font-size: 2rem;"><span>Achievements</span></h2>
+            <ul class="info-list">
+                <li>Participated in 10+ hackathons gaining real-world problem solving experience.</li>
+                <li>Secured 2nd place in an IEEE hackathon conducted at college.</li>
+                <li>Earned multiple technical and co-curricular certificates.</li>
+            </ul>
+            <div class="counters">
+                <div class="counter-item">
+                    <div class="counter-num">10+</div>
+                    <div class="counter-text">Hackathons</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-num">2nd</div>
+                    <div class="counter-text">Place IEEE Hackathon</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Keerthiram G R. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Particles.js library -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // --- 1. Particles Background ---
+        particlesJS("particles-js", {
+            "particles": {
+                "number": {
+                    "value": 50,
+                    "density": { "enable": true, "value_area": 800 }
+                },
+                "color": { "value": ["#00f0ff", "#7000ff", "#ff00c8"] },
+                "shape": { "type": "circle" },
+                "opacity": {
+                    "value": 0.5,
+                    "random": true,
+                    "anim": { "enable": true, "speed": 1, "opacity_min": 0.1, "sync": false }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true,
+                    "anim": { "enable": false }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#ffffff",
+                    "opacity": 0.1,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 1,
+                    "direction": "none",
+                    "random": true,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "grab" },
+                    "onclick": { "enable": true, "mode": "push" },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": { "distance": 140, "line_linked": { "opacity": 0.5 } },
+                    "push": { "particles_nb": 3 }
+                }
+            },
+            "retina_detect": true
+        });
+
+        // --- 2. Typewriter Effect ---
+        const phrases = ["Web Developer", "CS Engineering Student", "Problem Solver"];
+        let phraseIndex = 0;
+        let letterIndex = 0;
+        let currentText = "";
+        let isDeleting = false;
+        const typeSpeed = 100;
+        const deleteSpeed = 50;
+        const delayBetweenPhrases = 2000;
+
+        function typeWriter() {
+            const typewriterElement = document.getElementById("typewriter");
+            const cursorElement = document.querySelector(".cursor");
+
+            if (isDeleting) {
+                currentText = phrases[phraseIndex].substring(0, letterIndex - 1);
+                letterIndex--;
+            } else {
+                currentText = phrases[phraseIndex].substring(0, letterIndex + 1);
+                letterIndex++;
+            }
+
+            typewriterElement.textContent = currentText;
+
+            let timeout = isDeleting ? deleteSpeed : typeSpeed;
+
+            if (!isDeleting && currentText === phrases[phraseIndex]) {
+                timeout = delayBetweenPhrases;
+                isDeleting = true;
+                cursorElement.style.animation = "blink 1s step-end infinite";
+            } else if (isDeleting && currentText === "") {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                timeout = 500;
+            }
+
+            setTimeout(typeWriter, timeout);
+        }
+
+        // Blinking cursor style
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+            .cursor { font-weight: bold; color: var(--accent-1); animation: blink 1s step-end infinite; }
+        `;
+        document.head.appendChild(style);
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(typeWriter, 1000);
+        });
+
+        // --- 3. Scroll Reveal Animations & Skill Bars ---
+        const reveals = document.querySelectorAll(".reveal");
+        const skillBars = document.querySelectorAll(".skill-bar-fill");
+
+        function checkScroll() {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 50;
+
+            // Reveal sections
+            reveals.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add("active");
+                }
+            });
+
+            // Animate skill bars
+            skillBars.forEach((bar) => {
+                const elementTop = bar.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 50) {
+                    bar.style.transform = `scaleX(${bar.getAttribute('data-width').replace('%', '') / 100})`;
+                }
+            });
+
+            // Navbar background
+            const navbar = document.getElementById("navbar");
+            if (window.scrollY > 50) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.add("scrolled"); // keep it always glass or change condition
+                if (window.scrollY <= 50) navbar.classList.remove("scrolled");
+            }
+        }
+
+        window.addEventListener("scroll", checkScroll);
+        // Trigger once on load
+        checkScroll();
+
+    </script>
+</body>
+
+</html>
